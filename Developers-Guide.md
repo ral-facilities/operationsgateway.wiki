@@ -8,3 +8,11 @@ As usual, when cloning the repo, run:
 yarn install
 ```
 This will install zipped npm packages to .yarn/cache. By default, this means that VSCode can't resolve dependencies, resulting in red underlines everywhere. You should use a special Yarn SDK to ensure this works, along with an extension such as ZipFS that allows you to read files from zip archives. Follow the guide at https://yarnpkg.com/getting-started/editor-sdks
+
+## @babel/runtime dependency errors
+
+We have run into difficulties from the early days of OperationsGateway development where, occasionally, yarn is unable to find a specific dependency relating to @babel/runtime (often v7.18.9). The CI should not have these problems, this is usually a local issue. They may manifest similar to the below:
+
+![image](https://user-images.githubusercontent.com/71134574/199708585-69298027-cc83-49a2-832d-477c2e8f1166.png)
+
+The best solution we've found is to re-clone the repository. Yarn has clearly run into some caching problems and refreshing things seems to work. Any solution to this problem, while not urgent, is appreciated!

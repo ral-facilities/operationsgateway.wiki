@@ -25,4 +25,8 @@ We have also seen a similar error for @babel/runtime where the app seems to requ
 
 ![image](https://user-images.githubusercontent.com/71134574/207608713-20d74d34-3be2-4d07-a7b1-12a26a5a1966.png)
 
-This is an issue with the global Jest cache stored elsewhere on your computer. Run `yarn test --clearCache` to clear the cache.
+This is an issue with the global Jest cache stored elsewhere on your computer. Run:
+```
+yarn test --clearCache
+```
+to clear the cache.

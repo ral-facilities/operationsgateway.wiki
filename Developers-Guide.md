@@ -11,8 +11,18 @@ This will install zipped npm packages to .yarn/cache. By default, this means tha
 
 ## @babel/runtime dependency errors
 
-We have run into difficulties from the early days of OperationsGateway development where, occasionally, yarn is unable to find a specific dependency relating to @babel/runtime (often v7.18.9). The CI should not have these problems, this is usually a local issue. They may manifest similar to the below:
+### Module not found
+
+We have run into difficulties from the early days of OperationsGateway development where, occasionally, yarn is unable to find a specific dependency relating to @babel/runtime. The CI should not have these problems, this is usually a local issue. They may manifest similar to the below:
 
 ![image](https://user-images.githubusercontent.com/71134574/199708585-69298027-cc83-49a2-832d-477c2e8f1166.png)
 
 The best solution we've found is to re-clone the repository. Yarn has clearly run into some caching problems and refreshing things seems to work. Any solution to this problem, while not urgent, is appreciated!
+
+### Cannot find [specific version]
+
+We have also seen a similar error for @babel/runtime where the app seems to require a different version of the dependency than what is currently installed. You may get messages similar to the below:
+
+![image](https://user-images.githubusercontent.com/71134574/207608713-20d74d34-3be2-4d07-a7b1-12a26a5a1966.png)
+
+This is an issue with the global Jest cache stored elsewhere on your computer. Run `yarn test --clearCache` to clear the cache.

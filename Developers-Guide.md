@@ -17,7 +17,9 @@ We have run into difficulties from the early days of OperationsGateway developme
 
 ![image](https://user-images.githubusercontent.com/71134574/199708585-69298027-cc83-49a2-832d-477c2e8f1166.png)
 
-The best solution we've found is to re-clone the repository. Yarn has clearly run into some caching problems and refreshing things seems to work. Any solution to this problem, while not urgent, is appreciated!
+This can sometimes be fixed by deleting the `node_modules` folder  - which since we're using Yarn PnP there's not a lot of stuff in there, but the stuff that is is related to babel and so `rm -rf node_modules` essentially "clears the cache" which can be broken by babel versions changing.
+
+If that doesn't work, the next best solution we've found is to re-clone the repository. Yarn has clearly run into some caching problems and a new repo will always work.
 
 ### Cannot find [specific version]
 

@@ -1,13 +1,12 @@
-OperationsGateway is built using Yarn v3.2.0 with zero-install plug-n-play (PnP). This means packages are installed and referenced differently from how SciGateway runs using Yarn classic (v1 and node_modules).
-Therefore, it's important your development environment is properly setup.
+OperationsGateway is built using Yarn v4.3.0.
 
-## Visual Studio Code
+As usual, when cloning the repo, or changing branches run:
 
-As usual, when cloning the repo, run:
 ```
 yarn install
 ```
-This will install zipped npm packages to .yarn/cache. By default, this means that VSCode can't resolve dependencies, resulting in red underlines everywhere. You should use a special Yarn SDK to ensure this works, along with an extension such as ZipFS that allows you to read files from zip archives. Follow the guide at https://yarnpkg.com/getting-started/editor-sdks
+
+To ensure you install the required packages for that branch.
 
 ## @babel/runtime dependency errors
 
@@ -17,7 +16,7 @@ We have run into difficulties from the early days of OperationsGateway developme
 
 ![image](https://user-images.githubusercontent.com/71134574/199708585-69298027-cc83-49a2-832d-477c2e8f1166.png)
 
-This can sometimes be fixed by deleting the `node_modules` folder  - which since we're using Yarn PnP there's not a lot of stuff in there, but the stuff that is is related to babel and so `rm -rf node_modules` essentially "clears the cache" which can be broken by babel versions changing.
+This can sometimes be fixed by deleting the `node_modules` folder as this essentially "clears the cache" of the old babel version which can be broken by babel versions changing.
 
 If that doesn't work, the next best solution we've found is to re-clone the repository. Yarn has clearly run into some caching problems and a new repo will always work.
 
